@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Darling</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(180deg, #ffc2b0, #ffd8b8);
+      flex-direction: column;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ☁️ Floating clouds background */
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: floatClouds 60s linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .cloud::before {
+      width: 100px;
+      height: 100px;
+      top: -40px;
+      left: 30px;
+    }
+
+    .cloud::after {
+      width: 80px;
+      height: 80px;
+      top: -20px;
+      left: 90px;
+    }
+
+    @keyframes floatClouds {
+      0% {
+        left: -200px;
+      }
+
+      100% {
+        left: 110%;
+      }
+    }
+
+    /* ✉️ Envelope base */
+    .envelope {
+      position: relative;
+      cursor: pointer;
+      perspective: 800px;
+      z-index: 5;
+    }
+
+    .back {
+      position: relative;
+      width: 250px;
+      height: 200px;
+      background: #fff0c9;
+      border-radius: 6px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .front {
+      position: absolute;
+      border-right: 130px solid #b28b53;
+      border-top: 100px solid transparent;
+      border-bottom: 100px solid transparent;
+      top: 0;
+      left: 120px;
+      z-index: 3;
+    }
+
+    .front::before {
+      content: '';
+      position: absolute;
+      border-left: 130px solid #b28b53;
+      border-top: 100px solid transparent;
+      border-bottom: 100px solid transparent;
+      top: -100px;
+      left: -120px;
+    }
+
+    .front::after {
+      content: '';
+      position: absolute;
+      border-bottom: 105px solid #e4c27b;
+      border-left: 125px solid transparent;
+      border-right: 125px solid transparent;
+      top: -5px;
+      left: -120px;
+    }
+
+    .top {
+      position: absolute;
+      border-top: 105px solid #f1ce8d;
+      border-left: 125px solid transparent;
+      border-right: 125px solid transparent;
+      top: 0;
+      transform-origin: top;
+      transition: 0.5s ease;
+      border-radius: 3px;
+    }
+
+    .letter {
+      position: absolute;
+      background: #fffdfa;
+      width: 230px;
+      height: 180px;
+      top: 10px;
+      left: 10px;
+      transition: 0.6s ease;
+      z-index: 2;
+      border-radius: 4px;
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      color: #704214;
+      font-size: 20px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    /* Envelope open effect */
+    .envelope.open .top {
+      transform: rotateX(160deg);
+    }
+
+    .envelope.open .letter {
+      transform: translateY(-100px);
+      z-index: 5;
+    }
+
+    /* Letter text fade-in */
+    .line {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .envelope.open .line:nth-child(1) {
+      transition-delay: 0.5s;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .envelope.open .line:nth-child(2) {
+      transition-delay: 1.3s;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .envelope.open .line:nth-child(3) {
+      transition-delay: 2.1s;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 48px;
+      color: #e75480;
+      text-align: center;
+      margin-top: 40px;
+      text-shadow: 2px 2px 6px rgba(231, 84, 128, 0.3);
+      animation: fadeIn 2s ease-in;
+      z-index: 10;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: 0;
+      color: #ff6b88;
+      font-size: 24px;
+      opacity: 0.8;
+      animation: floatUp 6s linear forwards;
+      z-index: 3;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-800px) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ☁️ Background clouds -->
+  <div class="cloud" style="width:180px; height:80px; top:100px; animation-delay:0s;"></div>
+  <div class="cloud" style="width:220px; height:90px; top:180px; animation-delay:15s;"></div>
+  <div class="cloud" style="width:200px; height:70px; top:50px; animation-delay:30s;"></div>
+
+  <!-- ✉️ Envelope -->
+  <div class="envelope" id="envelope">
+    <div class="back"></div>
+    <div class="letter">
+      <p class="line">My 金燕,</p>
+      <p class="line">thank you for being with me,<br> the world becomes brighter with you.</p>
+      <p class="line">Forever yours ❤️</p>
+    </div>
+    <div class="top"></div>
+    <div class="front"></div>
+  </div>
+
+  <h1>My Darling</h1>
+
+  <!-- 🎵 Background music (auto + loop) -->
+  <audio id="bg-music" autoplay loop>
+    <source src="piano-background-427452.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const music = document.getElementById('bg-music');
+
+    // Click to open/close
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+      if (envelope.classList.contains('open')) {
+        music.play();
+        createHearts();
+      } else {
+        music.pause();
+        music.currentTime = 0;
+      }
+    });
+
+    // ❤️ Floating hearts function
+    function createHearts() {
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 5 + Math.random() * 3 + 's';
+        heart.style.fontSize = 18 + Math.random() * 24 + 'px';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 8000);
+      }
+    }
+
+    // Automatically float hearts every few seconds
+    setInterval(createHearts, 5000);
+  </script>
+</body>
+
+</html>
